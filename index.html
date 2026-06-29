@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GeoRect Mining</title>
+</head>
+<body>
+
+<h1>GeoRect Mining</h1>
+
+<p>Calculadora de Rectificación de Motores</p>
+
+Motor:
+<select id="motor">
+    <option value="C15">C15</option>
+    <option value="C27">C27</option>
+    <option value="D16">D16</option>
+</select>
+
+<br><br>
+
+Diámetro Superior:
+<input id="superior" type="number" step="0.01">
+
+<br><br>
+
+Diámetro Medio:
+<input id="medio" type="number" step="0.01">
+
+<br><br>
+
+Diámetro Inferior:
+<input id="inferior" type="number" step="0.01">
+
+<br><br>
+
+Horas del Motor:
+<input id="horas" type="number">
+
+<br><br>
+
+<button onclick="calcular()">
+Calcular
+</button>
+
+<hr>
+
+<div id="resultado"></div>
+
+<script>
+
+function calcular(){
+
+let motor =
+document.getElementById("motor").value;
+
+let superior =
+parseFloat(document.getElementById("superior").value);
+
+let medio =
+parseFloat(document.getElementById("medio").value);
+
+let inferior =
+parseFloat(document.getElementById("inferior").value);
+
+let horas =
+parseFloat(document.getElementById("horas").value);
+
+let diametro_nominal;
+
+let carrera;
+let cilindros;
+let vida_total;
+
+if(motor=="C15"){
+
+    diametro_nominal = 137.0;
+    carrera = 171;
+    cilindros = 6;
+    vida_total = 20000;
+
+}
+
+else if(motor=="C27"){
+
+    diametro_nominal = 137.2;
+    carrera = 152;
+    cilindros = 12;
+    vida_total = 25000;
+
+}
+
+else{
+
+    diametro_nominal = 144.0;
+    carrera = 165;
+    cilindros = 6;
+    vida_total = 22000;
+
+}
+
+let diametroMayor =
+Math.max(superior,medio,inferior);
+
+let diametroMenor =
+Math.min(superior,medio,inferior);
+
+let ovalidad =
+diametroMayor-diametroMenor;
+
+let conicidad =
+Math.abs(superior-inferior);
+
+let desgaste =
+diametroMayor-diametro_nominal;
+
+let porcentaje =
+(desgaste/0.10)*100;
+
+// ===== CÁLCULOS GEOMÉTRICOS =====
+
+// Radio del cilindro
+let radio = inferior / 2;
+
+// Área del círculo (Geometría Plana)
+let area = Math.PI * Math.pow(radio,2);
+
+// Volumen del cilindro (Geometría Espacial)
+let volumen = (area * carrera) / 1000;
+
+// Cilindrada total del motor
+let cilindrada = (volumen * cilindros) / 1000;
+
+// Vida útil restante
+let vida_restante = vida_total - horas;
+
+if(vida_restante < 0){
+    vida_restante = 0;
+}
+
+let estado;
+
+if(porcentaje<50){
+    estado="EXCELENTE";
+}
+else if(porcentaje<80){
+    estado="BUENO";
+}
+else if(porcentaje<100){
+    estado="MONITOREAR";
+}
+else{
+    estado="RECTIFICAR";
+}
+
+let recomendacion;
+
+if(estado=="EXCELENTE"){
+    recomendacion="Motor en condiciones óptimas. Continuar operación normal.";
+}
+else if(estado=="BUENO"){
+    recomendacion="Continuar operando y realizar inspección en la próxima mantención.";
+}
+else if(estado=="MONITOREAR"){
+    recomendacion="Programar inspección técnica y seguimiento del desgaste.";
+}
+else{
+    recomendacion="Se recomienda rectificar el cilindro inmediatamente.";
+}
+
+document.getElementById("resultado").innerHTML =
+
+"<h2>📊 INFORME TÉCNICO GEORECT MINING</h2>" +
+
+"<hr>" +
+
+"<b>Motor:</b> "+motor+"<br>" +
+
+"<b>Diámetro nominal:</b> "+diametro_nominal+" mm<br>" +
+
+"<b>Cilindros:</b> "+cilindros+"<br>" +
+
+"<b>Carrera:</b> "+carrera+" mm<br>" +
+
+"<hr>" +
+
+"<b>Área del cilindro:</b> "+area.toFixed(2)+" mm²<br>" +
+
+"<b>Volumen por cilindro:</b> "+volumen.toFixed(2)+" cm³<br>" +
+
+"<b>Cilindrada total:</b> "+cilindrada.toFixed(2)+" L<br>" +
+
+"<hr>" +
+
+"<b>Ovalidad:</b> "+ovalidad.toFixed(3)+" mm<br>" +
+
+"<b>Conicidad:</b> "+conicidad.toFixed(3)+" mm<br>" +
+
+"<b>Desgaste:</b> "+desgaste.toFixed(3)+" mm<br>" +
+
+"<b>Porcentaje de desgaste:</b> "+porcentaje.toFixed(1)+" %<br>" +
+
+"<b>Vida útil restante:</b> "+vida_restante+" horas<br>" +
+
+"<hr>" +
+
+"<b>Estado:</b> "+estado+"<br>" +
+
+"<b>Recomendación:</b> "+recomendacion;
+
+}
+
+</script>
+
+</body>
+</html>
